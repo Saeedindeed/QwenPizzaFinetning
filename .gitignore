@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+outputs/
+pizza_lora/
+pizza_gguf/
+pizza_merged_16bit/
+*.gguf
+*.safetensors
+*.zip
