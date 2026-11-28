@@ -1,274 +1,49 @@
-\# Pizza Palace | Qwen3 LLM Fine-Tuning
+# Pizza Palace — Qwen3 Fine-Tuning
 
+A domain-specific LLM fine-tuning project using Qwen3, Unsloth and QLoRA to build a restaurant customer support assistant.
 
+## Overview
 
-Domain-specific fine-tuning of Qwen3-4B using Unsloth and QLoRA to develop a conversational customer support assistant for a pizza restaurant.
+This project explores how a general-purpose large language model can be adapted to a specific business domain through supervised fine-tuning on conversational data.
 
+## Technologies
 
+- Python
+- Qwen3
+- Unsloth
+- QLoRA and PEFT
+- PyTorch
+- Hugging Face Transformers
+- Google Colab
 
-!\[Python](https://img.shields.io/badge/Python-3776AB?logo=python\&logoColor=white)
+## Project Workflow
 
-!\[PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch\&logoColor=white)
+1. Prepare conversational training and validation datasets.
+2. Load the quantized pre-trained model.
+3. Configure LoRA adapters.
+4. Perform supervised fine-tuning.
+5. Monitor training and validation loss.
+6. Test the fine-tuned model through inference.
+7. Prepare the model for deployment.
 
-!\[Qwen3](https://img.shields.io/badge/Model-Qwen3--4B-blue)
+## Repository Contents
 
-!\[Unsloth](https://img.shields.io/badge/Framework-Unsloth-green)
-
-!\[QLoRA](https://img.shields.io/badge/Fine--Tuning-QLoRA-orange)
-
-
-
-\## Project Overview
-
-
-
-This project demonstrates an end-to-end large language model fine-tuning workflow, from conversational dataset preparation to model training, evaluation, inference, and deployment preparation.
-
-
-
-The objective is to adapt a general-purpose language model into a specialized customer support assistant capable of providing friendly, context-aware responses grounded in a restaurant menu.
-
-
-
-\## Key Features
-
-
-
-\- Parameter-efficient fine-tuning using QLoRA
-
-\- 4-bit model quantization for reduced GPU memory usage
-
-\- Conversational dataset preprocessing using ChatML
-
-\- Supervised fine-tuning with assistant-only loss masking
-
-\- Training and validation loss monitoring
-
-\- Post-training inference testing
-
-\- Model export workflows for Ollama and vLLM
-
-
-
-\## Technical Stack
-
-
-
-| Component | Technology |
-
+| File | Description |
 |---|---|
+| `Qwen3_PizzaPalace_finetune.ipynb` | Fine-tuning notebook |
+| `pizza_palace_400_train.jsonl` | Training dataset |
+| `pizza_palace_400_val.jsonl` | Validation dataset |
 
-| Base Model | Qwen3-4B |
+## Getting Started
 
-| Fine-Tuning | QLoRA |
+Clone the repository, open the notebook in Google Colab, enable a GPU runtime, and execute the cells sequentially.
 
-| Framework | Unsloth |
+## Skills Demonstrated
 
-| Deep Learning | PyTorch |
+LLM fine-tuning, model quantization, conversational dataset preparation, parameter-efficient training, model evaluation and inference.
 
-| Training | Hugging Face TRL |
+## Author
 
-| Dataset Processing | Hugging Face Datasets |
+**Saeed Basheir**
 
-| Visualization | Matplotlib |
-
-| Environment | Google Colab / NVIDIA T4 |
-
-| Deployment Targets | Ollama, vLLM |
-
-
-
-\## Training Workflow
-
-
-
-```mermaid
-
-flowchart TD
-
-&#x20;   A\[Conversational Dataset] --> B\[Chat Template Formatting]
-
-&#x20;   B --> C\[Qwen3-4B 4-bit Model]
-
-&#x20;   C --> D\[LoRA Adapters]
-
-&#x20;   D --> E\[Supervised Fine-Tuning]
-
-&#x20;   E --> F\[Loss Evaluation]
-
-&#x20;   F --> G\[Inference Testing]
-
-&#x20;   G --> H\[GGUF Export]
-
-&#x20;   G --> I\[Merged 16-bit Export]
-
-&#x20;   H --> J\[Ollama]
-
-&#x20;   I --> K\[vLLM]
-
-```
-
-
-
-\## Dataset
-
-
-
-The project uses conversational JSONL datasets structured around restaurant customer support interactions.
-
-
-
-Each conversation contains:
-
-
-
-\- System instructions and restaurant menu
-
-\- Customer inquiries
-
-\- Expected assistant responses
-
-
-
-Separate training and validation datasets are used to monitor model generalization.
-
-
-
-\## Training Configuration
-
-
-
-| Hyperparameter | Value |
-
-|---|---|
-
-| Quantization | 4-bit |
-
-| LoRA Rank | 16 |
-
-| LoRA Alpha | 16 |
-
-| LoRA Dropout | 0 |
-
-| Maximum Sequence Length | 1024 |
-
-| Learning Rate | 2e-4 |
-
-| Training Epochs | 3 |
-
-| Batch Size | 2 |
-
-| Gradient Accumulation | 4 |
-
-| Effective Batch Size | 8 |
-
-| Optimizer | AdamW 8-bit |
-
-| Evaluation Interval | 20 steps |
-
-| Random Seed | 3407 |
-
-
-
-\## Evaluation
-
-
-
-The notebook monitors training and validation loss throughout the fine-tuning process to assess learning behavior and identify potential overfitting.
-
-
-
-Post-training inference testing examines the model's ability to respond to customer inquiries using the provided restaurant menu.
-
-
-
-\## Model Export and Deployment
-
-
-
-| Format | Intended Use |
-
-|---|---|
-
-| LoRA Adapters | Lightweight checkpoint and reuse |
-
-| GGUF Q4\_K\_M | Local inference using Ollama |
-
-| Merged 16-bit | GPU-based serving using vLLM |
-
-
-
-\## Repository Structure
-
-
-
-```text
-
-QwenPizzaFinetning/
-
-├── README.md
-
-├── .gitignore
-
-├── Qwen3\_PizzaPalace\_finetune.ipynb
-
-├── pizza\_palace\_400\_train.jsonl
-
-└── pizza\_palace\_400\_val.jsonl
-
-```
-
-
-
-\## Getting Started
-
-
-
-1\. Clone this repository.
-
-2\. Open the Jupyter notebook in Google Colab.
-
-3\. Enable a GPU runtime.
-
-4\. Upload the training and validation datasets.
-
-5\. Execute the notebook cells sequentially.
-
-6\. Evaluate the model and export the desired format.
-
-
-
-\## Skills Demonstrated
-
-
-
-\- Large Language Model Fine-Tuning
-
-\- Parameter-Efficient Fine-Tuning (PEFT)
-
-\- Model Quantization
-
-\- Conversational Data Preparation
-
-\- Supervised Fine-Tuning
-
-\- Model Evaluation
-
-\- GPU Memory Optimization
-
-\- LLM Deployment Preparation
-
-
-
-\## Author
-
-
-
-\*\*Saeed Basheir\*\*
-
-
-
-\[GitHub](https://github.com/Saeedindeed) |
-
-\[LinkedIn](https://www.linkedin.com/in/saeed-basheir/)
-
+[LinkedIn](https://www.linkedin.com/in/saeed-basheir/) · [GitHub](https://github.com/Saeedindeed)
